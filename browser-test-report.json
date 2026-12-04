@@ -1,0 +1,35 @@
+[
+  {
+    "language": "ar",
+    "width": 390,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "language": "ar",
+    "width": 768,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "language": "ar",
+    "width": 1440,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "language": "en/",
+    "width": 390,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "language": "en/",
+    "width": 768,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "language": "en/",
+    "width": 1440,
+    "offline_search_filter_theme": "PASS"
+  },
+  {
+    "offline_gallery_showcase": "PASS"
+  }
+]

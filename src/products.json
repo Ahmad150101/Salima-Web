@@ -1,0 +1,652 @@
+{
+  "categories": [
+    {
+      "id": "tissues",
+      "nameAr": "المحارم",
+      "nameEn": "Tissues",
+      "introAr": "نعومة وعملية ترافق تفاصيل اليوم.",
+      "introEn": "Soft, practical choices for everyday moments."
+    },
+    {
+      "id": "rice",
+      "nameAr": "الأرز",
+      "nameEn": "Rice",
+      "introAr": "أصناف مختارة لموائد ووصفات متنوعة.",
+      "introEn": "Selected varieties for everyday dishes."
+    },
+    {
+      "id": "oils",
+      "nameAr": "الزيوت",
+      "nameEn": "Oils",
+      "introAr": "خيارات عملية للطبخ اليومي.",
+      "introEn": "Practical choices for everyday cooking."
+    },
+    {
+      "id": "canned",
+      "nameAr": "المعلبات",
+      "nameEn": "Canned goods",
+      "introAr": "نكهات سهلة لوصفات سريعة ومتنوعة.",
+      "introEn": "Convenient flavors for quick, varied recipes."
+    }
+  ],
+  "brands": [
+    {
+      "id": "mona",
+      "category": "tissues",
+      "nameAr": "منى",
+      "nameEn": "Mona"
+    },
+    {
+      "id": "maram",
+      "category": "tissues",
+      "nameAr": "مرام",
+      "nameEn": "Maram"
+    },
+    {
+      "id": "rania",
+      "category": "tissues",
+      "nameAr": "رانيا",
+      "nameEn": "Rania"
+    },
+    {
+      "id": "hana",
+      "category": "tissues",
+      "nameAr": "هنا",
+      "nameEn": "Hana"
+    },
+    {
+      "id": "dania",
+      "category": "tissues",
+      "nameAr": "دانيا",
+      "nameEn": "Dania"
+    },
+    {
+      "id": "set-el-kol-tissues",
+      "category": "tissues",
+      "nameAr": "ست الكل",
+      "nameEn": "Set El Kol"
+    },
+    {
+      "id": "aeroplane",
+      "category": "rice",
+      "nameAr": "البستان",
+      "nameEn": "Al Bustan"
+    },
+    {
+      "id": "atlantic",
+      "category": "rice",
+      "nameAr": "أتلنتك",
+      "nameEn": "Atlantic"
+    },
+    {
+      "id": "set-el-kol",
+      "category": "rice",
+      "nameAr": "ست الكل",
+      "nameEn": "Set El Kol"
+    }
+  ],
+  "products": [
+    {
+      "id": "tissues-mona",
+      "category": "tissues",
+      "brand": "mona",
+      "nameAr": "محارم منى",
+      "nameEn": "Mona Tissues",
+      "images": [
+        "assets/products/unified/tissues-mona-stack.webp",
+        "assets/products/unified/tissues-mona-single.webp"
+      ],
+      "weightAr": "1200 غم",
+      "weightEn": "1,200 g",
+      "piecesAr": "6 قطع",
+      "piecesEn": "6 packs",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "نعومة يومية تستحقها",
+      "taglineEn": "Everyday softness you deserve",
+      "descriptionAr": "محارم ورقية للاستخدام اليومي في المنزل والمكتب، ضمن مجموعة تضم 6 قطع بوزن 1200 غم.",
+      "descriptionEn": "Paper tissues for everyday use at home and in the office. A set of 6 packs with a weight of 1,200 g.",
+      "keywordsAr": [
+        "محارم",
+        "منى"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "mona"
+      ],
+      "featured": true,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "tissues-maram",
+      "category": "tissues",
+      "brand": "maram",
+      "nameAr": "محارم مرام",
+      "nameEn": "Maram Tissues",
+      "images": [
+        "assets/products/unified/tissues-maram.webp"
+      ],
+      "weightAr": "1000 غم",
+      "weightEn": "1,000 g",
+      "piecesAr": "5 قطع",
+      "piecesEn": "5 packs",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "تفاصيل صغيرة، راحة كبيرة",
+      "taglineEn": "Small details, greater comfort",
+      "descriptionAr": "محارم ورقية مناسبة للاستخدام اليومي في المنزل والمكتب، ضمن مجموعة تضم 5 قطع بوزن 1000 غم.",
+      "descriptionEn": "Paper tissues for everyday home and office use. A set of 5 packs with a weight of 1,000 g.",
+      "keywordsAr": [
+        "محارم",
+        "مرام"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "maram"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "tissues-rania",
+      "category": "tissues",
+      "brand": "rania",
+      "nameAr": "محارم رانيا",
+      "nameEn": "Rania Tissues",
+      "images": [
+        "assets/products/unified/tissues-rania.webp"
+      ],
+      "weightAr": "700 غم",
+      "weightEn": "700 g",
+      "piecesAr": "4 قطع",
+      "piecesEn": "4 packs",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "الحجم العملي لاحتياجاتك",
+      "taglineEn": "A practical size for your needs",
+      "descriptionAr": "محارم ورقية للاحتياجات اليومية، ضمن مجموعة تضم 4 قطع بوزن 700 غم.",
+      "descriptionEn": "Paper tissues for everyday needs. A set of 4 packs with a weight of 700 g.",
+      "keywordsAr": [
+        "محارم",
+        "رانيا"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "rania"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "tissues-hana",
+      "category": "tissues",
+      "brand": "hana",
+      "nameAr": "محارم هنا",
+      "nameEn": "Hana Tissues",
+      "images": [
+        "assets/products/unified/tissues-hana.webp"
+      ],
+      "weightAr": "1000 غم",
+      "weightEn": "1,000 g",
+      "piecesAr": "5 قطع",
+      "piecesEn": "5 packs",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "الراحة في تفاصيل يومك",
+      "taglineEn": "Comfort in the details of your day",
+      "descriptionAr": "محارم ورقية للاستخدام اليومي في المنزل، ضمن مجموعة تضم 5 قطع بوزن 1000 غم.",
+      "descriptionEn": "Paper tissues for everyday use at home. A set of 5 packs with a weight of 1,000 g.",
+      "keywordsAr": [
+        "محارم",
+        "هنا",
+        "الهناء"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "hana"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "tissues-dania",
+      "category": "tissues",
+      "brand": "dania",
+      "nameAr": "محارم دانيا",
+      "nameEn": "Dania Tissues",
+      "images": [
+        "assets/products/unified/tissues-dania.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "نعومة قريبة في كل يوم",
+      "taglineEn": "Everyday softness close at hand",
+      "descriptionAr": "محارم ورقية للاستخدام اليومي في المنزل أو المكتب.",
+      "descriptionEn": "Paper tissues for everyday use at home or in the office.",
+      "keywordsAr": [
+        "محارم",
+        "دانيا"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "dania"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "tissues-set-el-kol",
+      "category": "tissues",
+      "brand": "set-el-kol-tissues",
+      "nameAr": "محارم ست الكل",
+      "nameEn": "Set El Kol Tissues",
+      "images": [
+        "assets/products/unified/tissues-set-el-kol.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "محارم",
+      "typeEn": "Tissues",
+      "taglineAr": "لمسة عملية لكل منزل",
+      "taglineEn": "A practical touch for every home",
+      "descriptionAr": "محارم ورقية للاحتياجات اليومية والاستخدام المنزلي.",
+      "descriptionEn": "Paper tissues for everyday household needs.",
+      "keywordsAr": [
+        "محارم",
+        "ست الكل"
+      ],
+      "keywordsEn": [
+        "tissues",
+        "set el kol"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "rice-aeroplane",
+      "category": "rice",
+      "brand": "aeroplane",
+      "nameAr": "أرز البستان",
+      "nameEn": "Al Bustan Rice",
+      "images": [
+        "assets/products/unified/rice-aeroplane.webp"
+      ],
+      "weightAr": "7 كغم",
+      "weightEn": "7 kg",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "أرز",
+      "typeEn": "Rice",
+      "taglineAr": "حضور مميز على كل مائدة",
+      "taglineEn": "A distinctive presence at every table",
+      "descriptionAr": "أرز البستان بعبوة وزنها 7 كغم، مناسب لتحضير أطباق الأرز والوصفات المنزلية.",
+      "descriptionEn": "Al Bustan rice in a 7 kg bag, suitable for everyday rice dishes and home cooking.",
+      "keywordsAr": [
+        "أرز",
+        "ارز",
+        "البستان",
+        "AEROPLANE",
+        "رز البستان",
+        "ارز البستان",
+        "ايروبلين",
+        "إيروبلين"
+      ],
+      "keywordsEn": [
+        "rice",
+        "al bustan",
+        "aeroplane"
+      ],
+      "featured": true,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "rice-atlantic",
+      "category": "rice",
+      "brand": "atlantic",
+      "nameAr": "أرز أتلنتك",
+      "nameEn": "Atlantic Rice",
+      "images": [
+        "assets/products/unified/rice-atlantic.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "أرز أبيض بحبة قصيرة",
+      "typeEn": "Short-grain white rice",
+      "taglineAr": "جودة ونكهة لكل وصفة",
+      "taglineEn": "Quality and flavor for every recipe",
+      "descriptionAr": "أرز أبيض قصير الحبة، مناسب لتحضير أطباق الأرز والوصفات اليومية.",
+      "descriptionEn": "Short-grain white rice for everyday rice dishes and home cooking.",
+      "keywordsAr": [
+        "أرز",
+        "ارز",
+        "أتلنتك",
+        "اتلنتك",
+        "Atlantic",
+        "رز أتلنتك",
+        "أرز أتلنتك"
+      ],
+      "keywordsEn": [
+        "rice",
+        "atlantic",
+        "short grain"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "rice-set-el-kol",
+      "category": "rice",
+      "brand": "set-el-kol",
+      "nameAr": "أرز ست الكل",
+      "nameEn": "Set El Kol Rice",
+      "images": [
+        "assets/products/real/set-elkol-rice.png"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "أرز",
+      "typeEn": "Rice",
+      "taglineAr": "اختيار عملي لوصفات كل يوم",
+      "taglineEn": "A practical choice for everyday recipes",
+      "descriptionAr": "أرز لتحضير أطباق الأرز والوصفات المنزلية المتنوعة.",
+      "descriptionEn": "Rice for a variety of everyday dishes and home recipes.",
+      "keywordsAr": [
+        "أرز",
+        "ارز",
+        "ست الكل",
+        "رز ست الكل",
+        "أرز ست الكل"
+      ],
+      "keywordsEn": [
+        "rice",
+        "set el kol"
+      ],
+      "featured": true,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "oil-ukrainian",
+      "category": "oils",
+      "brand": "",
+      "nameAr": "زيت أوكراني",
+      "nameEn": "Ukrainian Oil",
+      "images": [
+        "assets/products/unified/oil-salima-front.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "زيت",
+      "typeEn": "Oil",
+      "taglineAr": "اختيار عملي لمطبخك",
+      "taglineEn": "A practical choice for your kitchen",
+      "descriptionAr": "زيت للاستخدام في تحضير الأطعمة والوصفات اليومية في المطبخ.",
+      "descriptionEn": "Cooking oil for everyday meals and recipes.",
+      "keywordsAr": [
+        "زيت",
+        "أوكراني",
+        "اوكراني"
+      ],
+      "keywordsEn": [
+        "oil",
+        "ukrainian"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "oil-turkish",
+      "category": "oils",
+      "brand": "",
+      "nameAr": "زيت تركي",
+      "nameEn": "Turkish Oil",
+      "images": [
+        "assets/products/unified/oil-salima-alt.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "زيت",
+      "typeEn": "Oil",
+      "taglineAr": "رفيق الوصفات اليومية",
+      "taglineEn": "Made for everyday recipes",
+      "descriptionAr": "زيت لتحضير الأطباق المنزلية والوصفات اليومية المتنوعة.",
+      "descriptionEn": "Cooking oil for home cooking and a variety of everyday recipes.",
+      "keywordsAr": [
+        "زيت",
+        "تركي"
+      ],
+      "keywordsEn": [
+        "oil",
+        "turkish"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "canned-tuna",
+      "category": "canned",
+      "brand": "",
+      "nameAr": "تونة سليمة",
+      "nameEn": "Salima Tuna",
+      "images": [
+        "assets/products/unified/canned-tuna.webp",
+        "assets/products/unified/canned-tuna-alt.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "تونة",
+      "typeEn": "Tuna",
+      "taglineAr": "نكهة لذيذة لوصفاتك المفضلة",
+      "taglineEn": "Delicious flavor for favorite recipes",
+      "descriptionAr": "تونة معلبة لتحضير السلطات والسندويشات والوجبات السريعة.",
+      "descriptionEn": "Canned tuna for salads, sandwiches and quick meals.",
+      "keywordsAr": [
+        "تونة",
+        "سليمة",
+        "معلبات"
+      ],
+      "keywordsEn": [
+        "salima",
+        "tuna",
+        "canned"
+      ],
+      "featured": true,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    },
+    {
+      "id": "canned-beans",
+      "category": "canned",
+      "brand": "",
+      "nameAr": "فول سليمة",
+      "nameEn": "Salima Fava Beans",
+      "images": [
+        "assets/products/unified/canned-beans.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "فول",
+      "typeEn": "Fava beans",
+      "taglineAr": "طعم مألوف من أول لقمة",
+      "taglineEn": "A familiar taste from the first bite",
+      "descriptionAr": "فول معلب لتحضير وجبات الفطور والأطباق التقليدية.",
+      "descriptionEn": "Canned fava beans for breakfast and traditional dishes.",
+      "keywordsAr": [
+        "فول",
+        "سليمة",
+        "معلبات"
+      ],
+      "keywordsEn": [
+        "salima",
+        "beans",
+        "fava",
+        "canned"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      },
+      "imageNoteAr": "صورة مشتركة لنوعي الفول",
+      "imageNoteEn": "Shared image showing both bean variants"
+    },
+    {
+      "id": "canned-spicy-beans",
+      "category": "canned",
+      "brand": "",
+      "nameAr": "فول سليمة الحار",
+      "nameEn": "Salima Spicy Fava Beans",
+      "images": [
+        "assets/products/unified/canned-beans.webp"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "فول حار",
+      "typeEn": "Spicy fava beans",
+      "taglineAr": "لنكهة أقوى على مائدتك",
+      "taglineEn": "A bolder flavor for your table",
+      "descriptionAr": "فول معلب حار لتحضير وجبات الفطور والأطباق اليومية بنكهة حارة.",
+      "descriptionEn": "Spicy canned fava beans for breakfast and everyday dishes.",
+      "keywordsAr": [
+        "فول",
+        "حار",
+        "سليمة",
+        "معلبات"
+      ],
+      "keywordsEn": [
+        "salima",
+        "beans",
+        "spicy",
+        "canned"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      },
+      "imageNoteAr": "صورة مشتركة لنوعي الفول",
+      "imageNoteEn": "Shared image showing both bean variants"
+    },
+    {
+      "id": "canned-sweet-corn",
+      "category": "canned",
+      "brand": "",
+      "nameAr": "ذرة سليمة الحلوة",
+      "nameEn": "Salima Sweet Corn",
+      "images": [
+        "assets/products/corn.svg"
+      ],
+      "weightAr": "",
+      "weightEn": "",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "ذرة حلوة",
+      "typeEn": "Sweet corn",
+      "taglineAr": "لمسة حلوة لأطباقك",
+      "taglineEn": "A sweet touch for your dishes",
+      "descriptionAr": "ذرة حلوة معلبة لتحضير السلطات والوصفات المنزلية المتنوعة.",
+      "descriptionEn": "Canned sweet corn for salads and a variety of home recipes.",
+      "keywordsAr": [
+        "ذرة",
+        "ذره",
+        "حلوة",
+        "سليمة",
+        "معلبات"
+      ],
+      "keywordsEn": [
+        "salima",
+        "sweet",
+        "corn",
+        "canned"
+      ],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      },
+      "imageNoteAr": "صورة توضيحية — صورة العبوة الرسمية قيد الاعتماد",
+      "imageNoteEn": "Illustrative image — official pack image pending approval"
+    }
+  ],
+  "pendingProducts": [
+    {
+      "id": "rice-duck-pending",
+      "category": "rice",
+      "brand": "",
+      "nameAr": "أرز البطة",
+      "nameEn": "Al Batta Rice",
+      "images": [],
+      "weightAr": "5 كغم",
+      "weightEn": "5 kg",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "",
+      "typeEn": "",
+      "taglineAr": "من الأرز المميز لمائدتك",
+      "taglineEn": "Distinctive rice for your table",
+      "descriptionAr": "مذاق يستحق مكانه على مائدتك. أرز من الأصناف المميزة، نختاره ليكون حاضرًا في وصفاتك ووجباتك اليومية.",
+      "descriptionEn": "A taste worthy of a place at your table. A distinctive rice variety selected for your everyday recipes and meals.",
+      "keywordsAr": [],
+      "keywordsEn": [],
+      "featured": false,
+      "isNew": false,
+      "offer": {
+        "active": false
+      }
+    }
+  ]
+}

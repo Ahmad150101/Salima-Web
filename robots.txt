@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://ahmad150101.github.io/Salima-Web/sitemap.xml
+Sitemap: https://catalog.ahmad150.com/sitemap.xml

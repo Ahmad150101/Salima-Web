@@ -1,0 +1,206 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-mona"
+        }
+      ],
+      "destination": "/products/tissues-mona.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-maram"
+        }
+      ],
+      "destination": "/products/tissues-maram.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-rania"
+        }
+      ],
+      "destination": "/products/tissues-rania.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-hana"
+        }
+      ],
+      "destination": "/products/tissues-hana.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-dania"
+        }
+      ],
+      "destination": "/products/tissues-dania.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "tissues-set-el-kol"
+        }
+      ],
+      "destination": "/products/tissues-set-el-kol.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "rice-aeroplane"
+        }
+      ],
+      "destination": "/products/rice-aeroplane.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "rice-atlantic"
+        }
+      ],
+      "destination": "/products/rice-atlantic.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "rice-set-el-kol"
+        }
+      ],
+      "destination": "/products/rice-set-el-kol.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "oil-ukrainian"
+        }
+      ],
+      "destination": "/products/oil-ukrainian.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "oil-turkish"
+        }
+      ],
+      "destination": "/products/oil-turkish.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "canned-tuna"
+        }
+      ],
+      "destination": "/products/canned-tuna.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "canned-beans"
+        }
+      ],
+      "destination": "/products/canned-beans.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "canned-spicy-beans"
+        }
+      ],
+      "destination": "/products/canned-spicy-beans.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "canned-sweet-corn"
+        }
+      ],
+      "destination": "/products/canned-sweet-corn.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/index.html",
+      "destination": "/en/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}
