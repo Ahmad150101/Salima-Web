@@ -1,5 +1,6 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import os
 from bs4 import BeautifulSoup
 import base64,mimetypes,json
 root=Path(__file__).resolve().parent
@@ -13,14 +14,16 @@ def inline(f):
   attr='src' if tag.name=='img' else 'data-image';path=root/tag[attr].lstrip('/');tag[attr]='data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
  return str(s)
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);results=[];errors=[]
+ candidates=[os.environ.get('CHROMIUM_PATH'),'/usr/bin/chromium',r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',r'C:\Program Files\Google\Chrome\Application\chrome.exe']
+ executable=next((x for x in candidates if x and Path(x).exists()),None)
+ b=p.chromium.launch(executable_path=executable,args=['--no-sandbox']);results=[];errors=[]
  for lang in ['','en/']:
   markup=inline(lang+'index.html')
   for w in [390,768,1440]:
    pg=b.new_page(viewport={'width':w,'height':900});pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_content(markup,wait_until='load');pg.wait_for_timeout(700)
    assert pg.locator('[data-product]').count()==15
    assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,w,'overflow')
-   if not lang and w in [390,1440]:pg.screenshot(path=str(root.parent/f'Salima-V3-{w}.png'))
+   if not lang and w in [390,1440]:pg.screenshot(path=str(Path(os.environ.get('TEMP',root))/f'Salima-V3.2-{w}.png'))
    pg.locator('#search').fill('محارم');assert pg.locator('[data-product]:visible').count()==6
    pg.locator('#search').fill('Atlantic');assert pg.locator('[data-product]:visible').count()==1
    pg.locator('#search').fill('');pg.locator('[data-filter=rice]').click();assert pg.locator('[data-product]:visible').count()==3

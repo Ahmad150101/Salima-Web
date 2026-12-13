@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,html,os,re
 ROOT=Path(__file__).resolve().parent
-D=json.loads((ROOT/'src/products.json').read_text()); P=D['products']; C=D['categories']; B=D['brands']; SITE=json.loads((ROOT/'src/site.json').read_text()); BASE=SITE['baseUrl'].rstrip('/')
+D=json.loads((ROOT/'src/products.json').read_text(encoding='utf-8')); P=D['products']; C=D['categories']; B=D['brands']; SITE=json.loads((ROOT/'src/site.json').read_text(encoding='utf-8')); BASE=SITE['baseUrl'].rstrip('/'); SHOW_BRANDS=SITE.get('showBrands',True)
 assert re.fullmatch(r'https://[a-zA-Z0-9.-]+',BASE), 'Set a valid HTTPS public domain'
 E=lambda x:html.escape(str(x),quote=True)
 T=lambda ar,en:en if L=='en' else ar
@@ -20,12 +20,23 @@ def btn(label,url,outline=False):return f'<a class="btn{" out" if outline else "
 def eyebrow(text):return f'<span class="eyebrow">{E(text)}</span>'
 def titleblock(k,h,p=''):return f'<div class="section-head"><div>{eyebrow(k)}<h2>{E(h)}</h2></div><p>{E(p)}</p></div>'
 def logo():return f'<a class="logo" href="{href("index.html")}" aria-label="{T("سليمة – الرئيسية","Salima – Home")}"><img src="/assets/images/logo.png" alt="{T("شعار سليمة","Salima logo")}" width="109" height="58"></a>'
-def nav():return ''.join(f'<a href="{href(p)}">{E(n)}</a>' for p,n in [('index.html',T('الرئيسية','Home')),('index.html#categories',T('الأقسام','Collections')),('index.html#products',T('المنتجات','Products')),('brands.html',T('العلامات','Brands')),('about.html',T('عن سليمة','About'))])
+def nav():
+ items=[('index.html',T('الرئيسية','Home')),('index.html#categories',T('الأقسام','Collections')),('index.html#products',T('المنتجات','Products'))]
+ if SHOW_BRANDS:items.append(('brands.html',T('العلامات','Brands')))
+ items.append(('about.html',T('عن سليمة','About')))
+ return ''.join(f'<a href="{href(p)}">{E(n)}</a>' for p,n in items)
 def header():
  other=absolute(CURRENT,'ar' if L=='en' else 'en').removeprefix(BASE)
  return f'<a class="skip" href="#main">{T("انتقل إلى المحتوى","Skip to content")}</a><div class="topline">{T("سليمة | محارم وأرز وزيوت ومعلبات","SALIMA  /  TISSUES · RICE · OILS · CANNED GOODS")}</div><header class="header"><div class="wrap nav">{logo()}<nav class="links" id="links" aria-label="{T("التنقل الرئيسي","Main navigation")}">{nav()}</nav><div class="tools"><a class="round" href="{other}" lang="{T("en","ar")}" hreflang="{T("en","ar")}">{T("EN","عربي")}</a><button class="round" id="theme" aria-label="{T("تبديل المظهر","Toggle theme")}" aria-pressed="false">◐</button><button class="round menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="{T("القائمة","Menu")}">☰</button></div></div></header>'
 def footer():return f'<footer class="foot"><div class="wrap"><div>{logo()}<p>{T("لكل بيت. لكل يوم.","Every home. Every day.")}</p></div><div><nav>{nav()}<a href="{href("showcase.html")}">{T("وضع العرض","Showcase")}</a></nav><p><a href="/assets/catalog/salima-catalog.pdf" download>{T("تحميل كتالوج سليمة PDF","Download Salima catalog PDF")}</a></p><small>© Salima · {E(BASE.removeprefix("https://"))}</small></div></div></footer>'
 def org():return {'@context':'https://schema.org','@type':'Organization','@id':BASE+'/#organization','name':'Salima | سليمة','alternateName':['سليمة','Salima','شركة سليمة','سليمة للمنتجات الورقية','Salima Paper Products'],'url':BASE+'/','logo':BASE+'/assets/images/logo.png'}
+def breadcrumb_schema(parts):
+ items=[{'@type':'ListItem','position':1,'name':T('الرئيسية','Home'),'item':absolute('index.html',L)}]
+ for i,(name,url) in enumerate(parts,2):
+  item={'@type':'ListItem','position':i,'name':name}
+  if url:item['item']=BASE+url
+  items.append(item)
+ return {'@type':'BreadcrumbList','itemListElement':items}
 def page(file,title,desc,body,image='assets/images/logo.png',schema=None,index=True):
  global CURRENT
  CURRENT=file; url=absolute(file,L); site=T('سليمة','Salima'); lang='ar' if L=='ar' else 'en'; direction=T('rtl','ltr'); full=title if file=='index.html' else title+' | '+site
@@ -47,7 +58,8 @@ def category(c,i):
 def intro():return T('اكتشف منتجات شركة سليمة من المحارم والمناديل الورقية للمنزل والمكتب، إلى جانب الأرز والزيوت والمعلبات. تصفّح كتالوج سليمة وصور المنتجات ومواصفاتها المتاحة.','Explore Salima Paper Products, including facial tissues and paper tissues for homes and offices, alongside rice, oils and canned goods. Browse the Salima catalog and product details.')
 def home():
  hp=PRODUCTS['tissues-mona']; rp=PRODUCTS['rice-aeroplane']; op=PRODUCTS['oil-ukrainian']; cp=PRODUCTS['canned-tuna']
- hero=f'''<section class="hero"><div class="wrap hero-grid"><div class="reveal">{eyebrow(T('سليمة للمنتجات الورقية · SALIMA','SALIMA PAPER PRODUCTS'))}<h1>{T('لكل بيت. <em>لكل يوم.</em>','Every home.<em>Every day.</em>')}</h1><p>{E(intro())}</p><div class="actions">{btn(T('استكشف منتجاتنا','Explore products'),href('index.html#products'))}{btn(T('العرض التفاعلي','Interactive showcase'),href('showcase.html'),True)}</div><div class="stats"><div><b>{len(P):02}</b><small>{T('منتج','Products')}</small></div><div><b>04</b><small>{T('أقسام','Collections')}</small></div><div><b>09</b><small>{T('علامات تجارية','Brands')}</small></div></div></div><div class="hero-art reveal"><a class="hero-main" href="{produrl(hp)}">{pic(hp,attrs='fetchpriority="high"')}</a><div class="hero-secondary"><a href="{produrl(rp)}">{pic(rp,attrs='loading="eager"')}</a><a href="{produrl(op)}">{pic(op,attrs='loading="eager"')}</a></div><span class="hero-mark">SALIMA · 01 / 04</span></div></div></section>'''
+ brand_stat=f'<div><b>{len(B):02}</b><small>{T("علامات تجارية","Brands")}</small></div>' if SHOW_BRANDS else ''
+ hero=f'''<section class="hero"><div class="wrap hero-grid"><div class="reveal">{eyebrow(T('سليمة للمنتجات الورقية · SALIMA','SALIMA PAPER PRODUCTS'))}<h1>{T('لكل بيت. <em>لكل يوم.</em>','Every home.<em>Every day.</em>')}</h1><p>{E(intro())}</p><div class="actions">{btn(T('استكشف منتجاتنا','Explore products'),href('index.html#products'))}{btn(T('العرض التفاعلي','Interactive showcase'),href('showcase.html'),True)}</div><div class="stats"><div><b>{len(P):02}</b><small>{T('منتج','Products')}</small></div><div><b>04</b><small>{T('أقسام','Collections')}</small></div>{brand_stat}</div></div><div class="hero-art reveal"><a class="hero-main" href="{produrl(hp)}">{pic(hp,attrs='fetchpriority="high"')}</a><div class="hero-secondary"><a href="{produrl(rp)}">{pic(rp,attrs='loading="eager"')}</a><a href="{produrl(op)}">{pic(op,attrs='loading="eager"')}</a></div><span class="hero-mark">SALIMA · 01 / 04</span></div></div></section>'''
  ribbon='<div class="ribbon"><div class="wrap">'+''.join(f'<span>{E(V(c,"name"))}</span>' for c in C)+'</div></div>'
  cats=section(titleblock(T('01 / مجموعاتنا','01 / COLLECTIONS'),T('أربعة عوالم، هوية واحدة.','Four worlds. One identity.'),T('تصفح القسم المناسب وتعرّف إلى كل منتج.','Discover each collection and its products.'))+'<div class="category-grid">'+''.join(category(c,i) for i,c in enumerate(C))+'</div>',ident='categories')
  featured=section(titleblock(T('02 / مختارات سليمة','02 / EDITORIAL PICKS'),T('نظرة أقرب.','A closer look.'),T('تشكيلة مختارة من عالم سليمة.','Selected products from the Salima collection.'))+grid([hp,rp,op,cp]),True)
@@ -59,29 +71,27 @@ def home():
 def crumb(parts):return '<nav class="crumb" aria-label="Breadcrumb"><a href="'+href('index.html')+'">'+T('الرئيسية','Home')+'</a>'+''.join(' / '+(f'<a href="{u}">{E(n)}</a>' if u else E(n)) for n,u in parts)+'</nav>'
 def pageintro(k,h,desc,parts):return f'<div class="wrap page-title">{crumb(parts)}{eyebrow(k)}<h1>{E(h)}</h1><p>{E(desc)}</p></div>'
 def categorypage(c):
- ps=[p for p in P if p['category']==c['id']]; name=V(c,'name'); desc=V(c,'intro')+' '+T('تصفّح '+name+' من سليمة، وتعرّف إلى العلامات والأحجام المتاحة.','Explore '+name.lower()+' from Salima and discover available brands and sizes.')
- if c['id']=='tissues':desc=T('محارم ومناديل سليمة الورقية للمنزل والمكتب، بما في ذلك محارم مكتبية: منى، مرام، رانيا، هنا، دانيا وست الكل. استكشف العبوات والأوزان المتاحة.','Salima paper tissues for home and office: Mona, Maram, Rania, Hana, Dania and Set El Kol. Explore available pack sizes and weights.')
- page('categories/'+c['id']+'.html',(T('محارم ومناديل ورقية للمكتب والمنزل من سليمة','Salima Facial Tissues & Office Paper Tissues') if c['id']=='tissues' else name+T(' من سليمة',' from Salima')),desc,pageintro(T('مجموعة سليمة','SALIMA COLLECTION'),name,desc,[(name,None)])+section(grid(ps)),ps[0]['images'][0],{'@context':'https://schema.org','@type':'CollectionPage','name':name,'description':desc,'url':absolute('categories/'+c['id']+'.html',L),'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+produrl(p)} for i,p in enumerate(ps)]}})
+ ps=[p for p in P if p['category']==c['id']]; name=V(c,'name'); desc=V(c,'intro')+' '+T('تصفّح منتجات '+name+' من سليمة والمواصفات المتاحة.','Explore Salima '+name.lower()+' products and available specifications.')
+ if c['id']=='tissues':desc=T('محارم ومناديل سليمة الورقية للمنزل والمكتب، بما في ذلك محارم مكتبية: منى، مرام، رانيا، هناء، دانيا وست الكل. استكشف العبوات والأوزان المتاحة.','Salima paper tissues for home and office: Mona, Maram, Rania, Hana, Dania and Set El Kol. Explore available pack sizes and weights.')
+ schema={'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':name,'description':desc,'url':absolute('categories/'+c['id']+'.html',L),'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+produrl(p)} for i,p in enumerate(ps)]}},breadcrumb_schema([(name,None)])]}
+ page('categories/'+c['id']+'.html',(T('محارم ومناديل ورقية للمكتب والمنزل من سليمة','Salima Facial Tissues & Office Paper Tissues') if c['id']=='tissues' else name+T(' من سليمة',' from Salima')),desc,pageintro(T('مجموعة سليمة','SALIMA COLLECTION'),name,desc,[(name,None)])+section(grid(ps)),ps[0]['images'][0],schema)
 def productpage(p):
  n=V(p,'name'); c=CATS[p['category']]; desc=V(p,'description'); specs=''.join(f'<div class="spec"><small>{E(label)}</small><strong>{E(val)}</strong></div>' for label,val in [(T('النوع','Type'),V(p,'type')),(T('الوزن','Weight'),V(p,'weight')),(T('عدد القطع','Pack count'),V(p,'pieces'))] if val)
  thumbs=''.join(f'<button class="thumb" data-image="/{E(im)}" aria-pressed="{str(i==0).lower()}" aria-label="{T("الصورة","Image")} {i+1}">{pic(p,i)}</button>' for i,im in enumerate(p['images'])) if len(p['images'])>1 else ''
  detail=f'<div class="wrap"><div class="page-title">{crumb([(V(c,"name"),caturl(c)),(n,None)])}</div><div class="detail"><div><button class="detail-image" id="zoom" style="border:0;padding:0;width:100%" aria-label="{T("تكبير الصورة","Zoom image")}">{pic(p,attrs="id=detail-img fetchpriority=high")}</button><div class="thumbs">{thumbs}</div><p class="note">{E(V(p,"imageNote"))}</p></div><div>{eyebrow(V(c,"name"))}<h1>{E(n)}</h1><h2>{E(V(p,"tagline"))}</h2><p>{E(desc)}</p><div class="specs">{specs}</div><div class="actions">{btn(T("استكشف القسم","Explore collection"),caturl(c))}<button class="btn out" id="share">{T("مشاركة المنتج","Share product")}</button></div><p id="share-status" role="status" class="note"></p></div></div></div><dialog id="lightbox" class="lightbox" aria-label="{T("صورة المنتج","Product image")}"><button id="close-zoom" aria-label="{T("إغلاق","Close")}">×</button><img id="zoom-img" alt=""></dialog>'
  related=[x for x in P if x['category']==p['category'] and x['id']!=p['id']][:4]
- schema={'@context':'https://schema.org','@type':'WebPage','name':n,'description':desc,'url':absolute('products/'+p['id']+'.html',L),'mainEntity':{'@type':'Product','name':n,'description':desc,'image':[BASE+'/'+i for i in p['images']],'category':V(c,'name'),'sku':p['id']}}
- # Do not invent prices, reviews, GTIN or brand where not supplied.
- if p['brand']:schema['mainEntity']['brand']={'@type':'Brand','name':V(next(b for b in B if b['id']==p['brand']),'name')}
- if not p['images'][0].endswith('.svg'): pass
+ schema={'@context':'https://schema.org','@graph':[{'@type':'WebPage','name':n,'description':desc,'url':absolute('products/'+p['id']+'.html',L),'primaryImageOfPage':BASE+'/'+p['images'][0]},breadcrumb_schema([(V(c,'name'),caturl(c)),(n,None)])]}
  page('products/'+p['id']+'.html',n+T(' – المنتجات',' – Products'),desc,detail+section(titleblock(T('من نفس المجموعة','RELATED PRODUCTS'),T('قد يهمك أيضاً','You may also like'))+grid(related),True),p['images'][0],schema)
 def brands():
  cards=''
  for b in B:
   ps=[p for p in P if p['brand']==b['id']];cards+=f'<a class="brand" href="{brandurl(b)}">{pic(ps[0])}<div><h3>{E(V(b,"name"))}</h3><small>{E(V(CATS[b["category"]],"name"))} · {len(ps)} {T("منتج","product")}</small></div></a>'
   n=V(b,'name');desc=T('اكتشف منتجات '+n+' في كتالوج سليمة.','Discover '+n+' products in the Salima catalog.')
-  page('brands/'+b['id']+'.html',n,desc,pageintro(T('العلامات التجارية','BRANDS'),n,desc,[(T('العلامات','Brands'),href('brands.html')),(n,None)])+section(grid(ps)),ps[0]['images'][0])
+  page('brands/'+b['id']+'.html',n,desc,pageintro(T('العلامات التجارية','BRANDS'),n,desc,[(T('العلامات','Brands'),href('brands.html')),(n,None)])+section(grid(ps)),ps[0]['images'][0],index=SHOW_BRANDS)
  desc=T('تعرّف إلى العلامات التجارية الموجودة في كتالوج سليمة.','Discover the brands featured in the Salima catalog.')
- page('brands.html',T('العلامات التجارية','Brands'),desc,pageintro('SALIMA',T('علاماتنا التجارية','Our brands'),desc,[(T('العلامات','Brands'),None)])+section('<div class="brand-grid">'+cards+'</div>'))
+ page('brands.html',T('العلامات التجارية','Brands'),desc,pageintro('SALIMA',T('علاماتنا التجارية','Our brands'),desc,[(T('العلامات','Brands'),None)])+section('<div class="brand-grid">'+cards+'</div>'),index=SHOW_BRANDS)
 def about():
- desc=intro(); page('about.html',T('عن سليمة','About Salima'),desc,pageintro('SALIMA',T('عن سليمة','About Salima'),desc,[(T('عن سليمة','About Salima'),None)])+section(f'<div class="story"><div class="story-panel"><h2>{T("لكل بيت. لكل يوم.","Every home. Every day.")}</h2><p>{E(desc)}</p></div><div class="story-photo">{pic(PRODUCTS["tissues-mona"])}{pic(PRODUCTS["rice-aeroplane"])}</div></div>')+section(titleblock(T('المجموعات','COLLECTIONS'),T('منتجات سليمة','Salima products'))+'<div class="category-grid">'+''.join(category(c,i) for i,c in enumerate(C))+'</div>'))
+ desc=T('تعرّف إلى شركة سليمة ومجموعتها من المحارم والمناديل الورقية والأرز والزيوت والمعلبات للاستخدام اليومي.','Learn about Salima Paper Products and its everyday collection of tissues, rice, oils and canned goods.'); page('about.html',T('عن شركة سليمة','About Salima Paper Products'),desc,pageintro('SALIMA',T('عن سليمة','About Salima'),desc,[(T('عن سليمة','About Salima'),None)])+section(f'<div class="story"><div class="story-panel"><h2>{T("لكل بيت. لكل يوم.","Every home. Every day.")}</h2><p>{E(desc)}</p></div><div class="story-photo">{pic(PRODUCTS["tissues-mona"])}{pic(PRODUCTS["rice-aeroplane"])}</div></div>')+section(titleblock(T('المجموعات','COLLECTIONS'),T('منتجات سليمة','Salima products'))+'<div class="category-grid">'+''.join(category(c,i) for i,c in enumerate(C))+'</div>'))
 def showcase():
  scenes=''.join(f'<section class="show-scene" style="background:{TONES[c["id"]]}" {"hidden" if i else ""}><div>{eyebrow("SALIMA / 0"+str(i+1))}<h2>{E(V(c,"name"))}</h2><p>{E(V(c,"intro"))}</p>{btn(T("اكتشف المجموعة","Explore collection"),caturl(c))}</div><div>{pic(PRODUCTS[REPS[c["id"]]],attrs="loading=eager")}</div></section>' for i,c in enumerate(C))
  page('showcase.html',T('العرض التفاعلي','Interactive showcase'),T('عرض تفاعلي لأقسام سليمة الأربعة.','Interactive presentation of Salima’s four collections.'),f'<div class="wrap page-title"><h1>{T("عالم سليمة","The Salima collection")}</h1><div id="stage">{scenes}</div><div class="show-controls"><button id="prev" class="round" aria-label="{T("السابق","Previous")}">{T("→","←")}</button><span id="slide-count" aria-live="polite"></span><button id="next" class="round" aria-label="{T("التالي","Next")}">{T("←","→")}</button><button id="full" class="btn out">{T("ملء الشاشة","Fullscreen")}</button></div></div>')
@@ -91,9 +101,9 @@ for L in ['ar','en']:
 # legacy query links: per-ID redirects on Vercel; accessible local fallback.
 for L in ['ar','en']:
  page('product.html',T('دليل المنتجات','Product directory'),T('اختر المنتج من قائمة سليمة.','Select a product from the Salima catalog.'),section('<h1>'+T('دليل المنتجات','Product directory')+'</h1>'+grid(P)),index=False)
-(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+E(u)+'</loc></url>\n' for u in sorted(set(urls)))+'</urlset>\n')
+(ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'/sitemap.xml\n',encoding='utf-8')
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+E(u)+'</loc></url>\n' for u in sorted(set(urls)))+'</urlset>\n',encoding='utf-8')
 redirects=[{'source':'/product.html','has':[{'type':'query','key':'id','value':p['id']}],'destination':'/products/'+p['id']+'.html','permanent':True} for p in P]
 redirects += [{'source':'/index.html','destination':'/','permanent':True},{'source':'/en/index.html','destination':'/en/','permanent':True}]
-(ROOT/'vercel.json').write_text(json.dumps({'cleanUrls':False,'redirects':redirects,'headers':[{'source':'/assets/(.*)','headers':[{'key':'Cache-Control','value':'public, max-age=86400'}]}]},indent=2))
+(ROOT/'vercel.json').write_text(json.dumps({'cleanUrls':False,'redirects':redirects,'headers':[{'source':'/assets/(.*)','headers':[{'key':'Cache-Control','value':'public, max-age=86400'}]}]},indent=2),encoding='utf-8')
 print(f'Generated {len(set(urls))} indexable pages, bilingual catalog and redirects.')

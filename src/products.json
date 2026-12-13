@@ -51,7 +51,7 @@
     {
       "id": "hana",
       "category": "tissues",
-      "nameAr": "هنا",
+      "nameAr": "هناء",
       "nameEn": "Hana"
     },
     {
@@ -190,7 +190,7 @@
       "id": "tissues-hana",
       "category": "tissues",
       "brand": "hana",
-      "nameAr": "محارم هنا",
+      "nameAr": "محارم هناء",
       "nameEn": "Hana Tissues",
       "images": [
         "assets/products/unified/tissues-hana.webp"
@@ -207,8 +207,7 @@
       "descriptionEn": "Paper tissues for everyday use at home. A set of 5 packs with a weight of 1,000 g.",
       "keywordsAr": [
         "محارم",
-        "هنا",
-        "الهناء"
+        "هناء"
       ],
       "keywordsEn": [
         "tissues",
@@ -262,16 +261,16 @@
       "images": [
         "assets/products/unified/tissues-set-el-kol.webp"
       ],
-      "weightAr": "",
-      "weightEn": "",
-      "piecesAr": "",
-      "piecesEn": "",
+      "weightAr": "1000 غم",
+      "weightEn": "1,000 g",
+      "piecesAr": "5 قطع",
+      "piecesEn": "5 packs",
       "typeAr": "محارم",
       "typeEn": "Tissues",
       "taglineAr": "لمسة عملية لكل منزل",
       "taglineEn": "A practical touch for every home",
-      "descriptionAr": "محارم ورقية للاحتياجات اليومية والاستخدام المنزلي.",
-      "descriptionEn": "Paper tissues for everyday household needs.",
+      "descriptionAr": "محارم ورقية للاحتياجات اليومية والاستخدام المنزلي، ضمن مجموعة تضم 5 قطع بوزن 1000 غم.",
+      "descriptionEn": "Paper tissues for everyday household needs. A set of 5 packs with a weight of 1,000 g.",
       "keywordsAr": [
         "محارم",
         "ست الكل"
