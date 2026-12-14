@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta http-equiv="refresh" content="0; url=https://catalog.ahmad150.com/">
+  <link rel="canonical" href="https://catalog.ahmad150.com/">
+  <title>Salima has moved</title>
+  <script>
+    (function () {
+      var path = location.pathname.replace(/^\/Salima-Web(?=\/|$)/, '') || '/';
+      var destination = 'https://catalog.ahmad150.com' + path + location.search + location.hash;
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = destination;
+      location.replace(destination);
+    }());
+  </script>
+</head>
+<body>
+  <p>Salima has moved to <a id="destination" href="https://catalog.ahmad150.com/">catalog.ahmad150.com</a>.</p>
+  <script>
+    document.getElementById('destination').href = 'https://catalog.ahmad150.com' +
+      (location.pathname.replace(/^\/Salima-Web(?=\/|$)/, '') || '/') + location.search + location.hash;
+  </script>
+</body>
+</html>
