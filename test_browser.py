@@ -22,9 +22,11 @@ with sync_playwright() as p:
   for w in [390,768,1440]:
    pg=b.new_page(viewport={'width':w,'height':900});pg.on('pageerror',lambda e:errors.append(str(e)));pg.set_content(markup,wait_until='load');pg.wait_for_timeout(700)
    assert pg.locator('[data-product]').count()==15
-   assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,w,'overflow')
-   if not lang and w in [390,1440]:pg.screenshot(path=str(Path(os.environ.get('TEMP',root))/f'Salima-V3.2-{w}.png'))
-   pg.locator('#search').fill('محارم');assert pg.locator('[data-product]:visible').count()==6
+   overflow=pg.evaluate("""[...document.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1||r.left<-1||e.scrollWidth>e.clientWidth+1}).map(e=>({tag:e.tagName,class:e.className,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,text:(e.textContent||'').trim().slice(0,60)}))""")
+   dimensions=pg.evaluate('({scrollWidth:document.documentElement.scrollWidth,innerWidth})')
+   assert dimensions['scrollWidth']<=dimensions['innerWidth'],(lang,w,'overflow',dimensions,overflow[:8])
+   if not lang and w in [390,1440]:pg.screenshot(path=str(Path(os.environ.get('TEMP',root))/f'Salima-V3.3-{w}.png'))
+   pg.locator('#search').fill('tissues');assert pg.locator('[data-product]:visible').count()==6
    pg.locator('#search').fill('Atlantic');assert pg.locator('[data-product]:visible').count()==1
    pg.locator('#search').fill('');pg.locator('[data-filter=rice]').click();assert pg.locator('[data-product]:visible').count()==3
    pg.locator('#theme').click();assert pg.locator('html').evaluate('(e)=>e.classList.contains("dark")');pg.locator('#theme').click()

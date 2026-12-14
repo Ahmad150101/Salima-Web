@@ -44,6 +44,25 @@ for url in urls:
 assert all(len(files) == 1 for files in titles.values()), titles
 assert all(len(files) == 1 for files in descriptions.values()), descriptions
 
+ar_home = (ROOT / "index.html").read_text(encoding="utf-8")
+en_home = (ROOT / "en/index.html").read_text(encoding="utf-8")
+assert "<title>شركة سليمة | المحارم والمنتجات الغذائية</title>" in ar_home
+assert "<title>Salima | Tissues, Rice, Oils &amp; Canned Goods</title>" in en_home
+assert "<h1>سليمة <em>— لكل بيت. لكل يوم.</em></h1>" in ar_home
+assert "<h1>Salima <em>— Every home. Every day.</em></h1>" in en_home
+for text in (ar_home, en_home):
+    payload = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text).group(1))
+    organization, website = payload["@graph"]
+    assert organization == {
+        "@context": "https://schema.org", "@type": "Organization",
+        "@id": f"{BASE}/#organization", "name": "سليمة",
+        "alternateName": ["Salima", "شركة سليمة", "سليمة للمنتجات الورقية", "Salima Paper Products"],
+        "url": f"{BASE}/", "logo": f"{BASE}/assets/images/logo.png"
+    }
+    assert website["@id"] == f"{BASE}/#website"
+    assert website["name"] == "سليمة"
+    assert website["alternateName"] == ["Salima", "شركة سليمة", "Salima Catalog"]
+
 brand_files = [ROOT / "brands.html", ROOT / "en/brands.html", *ROOT.glob("brands/*.html"), *ROOT.glob("en/brands/*.html")]
 assert len(brand_files) == 20
 for file in brand_files:

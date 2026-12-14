@@ -1,4 +1,4 @@
-# Salima Web V3 — سليمة
+# Salima Web V3.3 — سليمة
 
 Public bilingual catalog. Canonical domain: https://catalog.ahmad150.com.
 Independent of all factory management systems. No database, authentication, or secrets.
@@ -16,7 +16,7 @@ Do not open via file://; assets use root-relative paths.
 - No npm build required. Deploy as static HTML, not as Vite/React.
 
 ## Deployment to the same repository
-Use a separate branch `redesign-v3` from current `main` of Ahmad150101/Salima-Web. Preserve current main and existing deployment until preview is approved. Copy this project into the repository root on that branch (review removed obsolete files first). Do not commit .env files or factory system files. Review `git diff --stat`, build and test; then commit/push branch and use preview deployment. Vercel framework preset Other, no build command, output root (or public static root according to host settings). After approval merge into main, assign catalog.ahmad150.com in hosting and add only the DNS record provided by host; do not change unrelated DNS. If the former public catalog domain is owned and active, configure permanent redirects to equivalent new URLs after checking ownership and mapping; do not redirect any factory domain.
+The official website is https://catalog.ahmad150.com/. Deploy this static project from the repository root using the existing Vercel project. Do not commit `.env` files or factory system files, and do not change unrelated DNS. The former GitHub Pages address must never publish a duplicate catalog; if Pages is used, it should contain only a redirect to the official domain while preserving paths where possible.
 
 ## Google Search Console
 1. Verify the exact public catalog domain or a domain property covering it, after deployment.
