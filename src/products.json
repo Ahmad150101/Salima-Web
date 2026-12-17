@@ -27,6 +27,13 @@
       "nameEn": "Canned goods",
       "introAr": "نكهات سهلة لوصفات سريعة ومتنوعة.",
       "introEn": "Convenient flavors for quick, varied recipes."
+    },
+    {
+      "id": "tea",
+      "nameAr": "الشاي",
+      "nameEn": "Tea",
+      "introAr": "شاي سيلاني فاخر للحظات اليومية.",
+      "introEn": "Premium Ceylon tea for everyday moments."
     }
   ],
   "brands": [
@@ -93,8 +100,7 @@
       "nameAr": "محارم منى",
       "nameEn": "Mona Tissues",
       "images": [
-        "assets/products/unified/tissues-mona-stack.webp",
-        "assets/products/unified/tissues-mona-single.webp"
+        "assets/products/v3.3/tissues-mona.webp"
       ],
       "weightAr": "1200 غم",
       "weightEn": "1,200 g",
@@ -292,7 +298,7 @@
       "nameAr": "أرز البستان",
       "nameEn": "Al Bustan Rice",
       "images": [
-        "assets/products/unified/rice-aeroplane.webp"
+        "assets/products/v3.3/rice-al-bustan.webp"
       ],
       "weightAr": "7 كغم",
       "weightEn": "7 kg",
@@ -510,7 +516,7 @@
       "nameAr": "فول سليمة",
       "nameEn": "Salima Fava Beans",
       "images": [
-        "assets/products/unified/canned-beans.webp"
+        "assets/products/v3.3/salima-fava-beans.webp"
       ],
       "weightAr": "",
       "weightEn": "",
@@ -537,9 +543,7 @@
       "isNew": false,
       "offer": {
         "active": false
-      },
-      "imageNoteAr": "صورة مشتركة لنوعي الفول",
-      "imageNoteEn": "Shared image showing both bean variants"
+      }
     },
     {
       "id": "canned-spicy-beans",
@@ -548,7 +552,7 @@
       "nameAr": "فول سليمة الحار",
       "nameEn": "Salima Spicy Fava Beans",
       "images": [
-        "assets/products/unified/canned-beans.webp"
+        "assets/products/v3.3/salima-spicy-fava-beans.webp"
       ],
       "weightAr": "",
       "weightEn": "",
@@ -576,9 +580,7 @@
       "isNew": false,
       "offer": {
         "active": false
-      },
-      "imageNoteAr": "صورة مشتركة لنوعي الفول",
-      "imageNoteEn": "Shared image showing both bean variants"
+      }
     },
     {
       "id": "canned-sweet-corn",
@@ -587,7 +589,7 @@
       "nameAr": "ذرة سليمة الحلوة",
       "nameEn": "Salima Sweet Corn",
       "images": [
-        "assets/products/corn.svg"
+        "assets/products/v3.3/salima-sweet-corn.webp"
       ],
       "weightAr": "",
       "weightEn": "",
@@ -616,9 +618,53 @@
       "isNew": false,
       "offer": {
         "active": false
-      },
-      "imageNoteAr": "صورة توضيحية — صورة العبوة الرسمية قيد الاعتماد",
-      "imageNoteEn": "Illustrative image — official pack image pending approval"
+      }
+    },
+    {
+      "id": "sunbird-jasmine-rice",
+      "category": "rice",
+      "brand": "",
+      "nameAr": "أرز ياسمين SunBird",
+      "nameEn": "SunBird Jasmine Rice",
+      "images": ["assets/products/v3.3/sunbird-jasmine-rice.webp"],
+      "weightAr": "1 كغم",
+      "weightEn": "1 kg",
+      "piecesAr": "",
+      "piecesEn": "",
+      "typeAr": "أرز ياسمين تايلندي عطري",
+      "typeEn": "Thai fragrant jasmine rice",
+      "taglineAr": "أرز ياسمين تايلندي عطري",
+      "taglineEn": "Thai fragrant jasmine rice",
+      "descriptionAr": "أرز ياسمين SunBird تايلندي عطري بعبوة وزنها 1 كغم.",
+      "descriptionEn": "SunBird Thai fragrant jasmine rice in a 1 kg bag.",
+      "keywordsAr": ["أرز", "ارز", "ياسمين", "صن بيرد", "SunBird"],
+      "keywordsEn": ["sunbird", "jasmine rice", "thai fragrant rice"],
+      "featured": false,
+      "isNew": true,
+      "offer": {"active": false}
+    },
+    {
+      "id": "salima-tea",
+      "category": "tea",
+      "brand": "",
+      "nameAr": "شاي سليمة",
+      "nameEn": "Salima Tea",
+      "images": ["assets/products/v3.3/salima-tea.webp"],
+      "weightAr": "100 كيس × 2 غم",
+      "weightEn": "100 bags × 2 g",
+      "piecesAr": "100 كيس",
+      "piecesEn": "100 bags",
+      "typeAr": "شاي سيلاني فاخر",
+      "typeEn": "Premium Ceylon Tea",
+      "taglineAr": "شاي سيلاني فاخر",
+      "taglineEn": "Premium Ceylon Tea",
+      "descriptionAr": "شاي سليمة السيلاني الفاخر، 100 كيس بوزن 2 غم للكيس.",
+      "descriptionEn": "Salima Premium Ceylon Tea, 100 bags at 2 g each.",
+      "keywordsAr": ["شاي", "سليمة", "سيلاني", "شاي فاخر"],
+      "keywordsEn": ["salima", "tea", "ceylon tea", "tea bags"],
+      "featured": true,
+      "isNew": true,
+      "offer": {"active": false}
     }
   ],
   "pendingProducts": [

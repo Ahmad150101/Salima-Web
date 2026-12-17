@@ -182,6 +182,30 @@
       "permanent": true
     },
     {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "sunbird-jasmine-rice"
+        }
+      ],
+      "destination": "/products/sunbird-jasmine-rice.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "salima-tea"
+        }
+      ],
+      "destination": "/products/salima-tea.html",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

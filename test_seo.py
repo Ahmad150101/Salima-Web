@@ -10,7 +10,7 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 tree = ET.parse(ROOT / "sitemap.xml")
 urls = [node.text for node in tree.findall("sm:url/sm:loc", NS)]
-assert len(urls) == 44 and len(set(urls)) == 44
+assert len(urls) == 50 and len(set(urls)) == 50
 
 titles, descriptions = {}, {}
 for url in urls:
@@ -48,20 +48,18 @@ ar_home = (ROOT / "index.html").read_text(encoding="utf-8")
 en_home = (ROOT / "en/index.html").read_text(encoding="utf-8")
 assert "<title>شركة سليمة | المحارم والمنتجات الغذائية</title>" in ar_home
 assert "<title>Salima | Tissues, Rice, Oils &amp; Canned Goods</title>" in en_home
-assert "<h1>سليمة <em>— لكل بيت. لكل يوم.</em></h1>" in ar_home
-assert "<h1>Salima <em>— Every home. Every day.</em></h1>" in en_home
+assert "<h1>سليمة <em>— إلى كل بيت فلسطيني</em></h1>" in ar_home
+assert "<h1>Salima <em>— For Every Palestinian Home</em></h1>" in en_home
 for text in (ar_home, en_home):
     payload = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text).group(1))
-    organization, website = payload["@graph"]
-    assert organization == {
-        "@context": "https://schema.org", "@type": "Organization",
-        "@id": f"{BASE}/#organization", "name": "سليمة",
-        "alternateName": ["Salima", "شركة سليمة", "سليمة للمنتجات الورقية", "Salima Paper Products"],
-        "url": f"{BASE}/", "logo": f"{BASE}/assets/images/logo.png"
-    }
+    organization, brand, website = payload["@graph"]
+    assert organization["name"] == "شركة وليد وشركاه"
+    assert organization["alternateName"] == "Waleed & Partners"
+    assert organization["brand"]["@id"] == f"{BASE}/#brand"
+    assert brand["name"] == "سليمة" and brand["alternateName"] == "Salima"
     assert website["@id"] == f"{BASE}/#website"
     assert website["name"] == "سليمة"
-    assert website["alternateName"] == ["Salima", "شركة سليمة", "Salima Catalog"]
+    assert website["alternateName"] == "Salima"
 
 brand_files = [ROOT / "brands.html", ROOT / "en/brands.html", *ROOT.glob("brands/*.html"), *ROOT.glob("en/brands/*.html")]
 assert len(brand_files) == 20
@@ -72,4 +70,4 @@ for file in brand_files:
 
 robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
 assert "User-agent: *\nAllow: /" in robots and f"Sitemap: {BASE}/sitemap.xml" in robots
-print("SEO/link validation PASS: 44 indexable URLs, 20 crawlable noindex brand pages")
+print("SEO/link validation PASS: 50 indexable URLs, 20 crawlable noindex brand pages")
