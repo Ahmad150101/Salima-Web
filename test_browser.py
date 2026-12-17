@@ -5,11 +5,11 @@ from bs4 import BeautifulSoup
 import base64,mimetypes,json
 root=Path(__file__).resolve().parent
 def inline(f):
- s=BeautifulSoup((root/f).read_text(),'html.parser')
+ s=BeautifulSoup((root/f).read_text(encoding='utf-8'),'html.parser')
  for tag in s.select('link[rel=stylesheet]'):
-  new=s.new_tag('style');new.string=(root/tag['href'].lstrip('/')).read_text();tag.replace_with(new)
+  new=s.new_tag('style');new.string=(root/tag['href'].lstrip('/')).read_text(encoding='utf-8');tag.replace_with(new)
  for tag in s.select('script[src]'):
-  new=s.new_tag('script');new.string=(root/tag['src'].lstrip('/')).read_text();tag.decompose();s.body.append(new)
+  new=s.new_tag('script');new.string=(root/tag['src'].lstrip('/')).read_text(encoding='utf-8');tag.decompose();s.body.append(new)
  for tag in s.select('img[src], [data-image]'):
   attr='src' if tag.name=='img' else 'data-image';path=root/tag[attr].lstrip('/');tag[attr]='data:'+mimetypes.guess_type(path)[0]+';base64,'+base64.b64encode(path.read_bytes()).decode()
  return str(s)
